@@ -1,3 +1,4 @@
+import '../../../../core/widgets/widget_data_exporter.dart';
 import '../repositories/habit_repository.dart';
 import 'schedule_habit_reminders_use_case.dart';
 
@@ -5,10 +6,12 @@ import 'schedule_habit_reminders_use_case.dart';
 class RestoreHabitUseCase {
   final HabitRepository _repository;
   final ScheduleHabitRemindersUseCase? _scheduleRemindersUseCase;
+  final WidgetDataExporter? _widgetDataExporter;
 
   const RestoreHabitUseCase(
     this._repository, [
     this._scheduleRemindersUseCase,
+    this._widgetDataExporter,
   ]);
 
   /// Restores the archived habit identified by [id] and reschedules reminders.
@@ -20,5 +23,6 @@ class RestoreHabitUseCase {
         await _scheduleRemindersUseCase.execute(habit);
       }
     }
+    await _widgetDataExporter?.tryExportToday();
   }
 }

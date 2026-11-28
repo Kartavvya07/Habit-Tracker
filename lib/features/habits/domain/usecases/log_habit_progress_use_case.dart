@@ -1,3 +1,4 @@
+import '../../../../core/widgets/widget_data_exporter.dart';
 import '../entities/habit_log.dart';
 import '../entities/habit_type.dart';
 import '../repositories/habit_repository.dart';
@@ -9,8 +10,12 @@ import '../repositories/habit_repository.dart';
 /// Validates progress inputs (e.g. preventing negative values).
 class LogHabitProgressUseCase {
   final HabitRepository _repository;
+  final WidgetDataExporter? _widgetDataExporter;
 
-  const LogHabitProgressUseCase(this._repository);
+  const LogHabitProgressUseCase(
+    this._repository, [
+    this._widgetDataExporter,
+  ]);
 
   /// Executes progress logging for [habitId] on [targetDate].
   ///
@@ -85,6 +90,7 @@ class LogHabitProgressUseCase {
     );
 
     await _repository.saveHabitLog(logToSave);
+    await _widgetDataExporter?.tryExportToday();
     return logToSave;
   }
 }
