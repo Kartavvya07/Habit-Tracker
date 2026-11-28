@@ -2,6 +2,11 @@
 
 All notable changes to the Habit Tracker project will be documented in this file.
 
+## Unreleased
+
+### Features
+- **Gamification Domain Models & Drift Schema v4 (`P9-01`)**: Added `UserProgressTable` and `QuestsTable` Drift tables, `GamificationDao`, schema v4 migration, `UserProgress` and `Quest` Freezed entities, mappers, and `DriftGamificationRepository`.
+
 ## v0.5.0-beta
 
 ### Features
