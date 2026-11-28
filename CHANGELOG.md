@@ -2,6 +2,11 @@
 
 All notable changes to the Habit Tracker project will be documented in this file.
 
+## Unreleased
+
+### Features
+- **Analytics SQL Aggregation Queries & Repository (`P10-01`)**: Added Freezed analytics DTOs (`CompletionRateSummary`, `MonthlyCompletionCount`, `DailyTrendPoint`), `AnalyticsRepository`, and `DriftAnalyticsRepository` executing single-pass SQL aggregations with sub-50ms performance over 10,000+ log rows.
+
 ## v0.5.0-beta
 
 ### Features
