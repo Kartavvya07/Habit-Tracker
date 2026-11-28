@@ -2,6 +2,11 @@
 
 All notable changes to the Habit Tracker project will be documented in this file.
 
+## Unreleased
+
+### Features
+- **Local Behavioral Friction Analyzer (`P12-01`)**: Added `FrictionInsight` model, `FrictionAnalyzerEngine` use case analyzing completion patterns locally without network transmission (detecting weekend/weekday drop-offs, declining trends, and frozen vacation exclusions), and Riverpod providers (`frictionAnalyzerEngineProvider`, `habitFrictionInsightsProvider`).
+
 ## v0.5.0-beta
 
 ### Features
