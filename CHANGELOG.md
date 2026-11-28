@@ -2,6 +2,11 @@
 
 All notable changes to the Habit Tracker project will be documented in this file.
 
+## Unreleased
+
+### Features
+- **Widget Data Exporter & Shared Storage Bridge (`P8-01`)**: Added `WidgetSnapshot` / `WidgetHabitItem` Freezed models, `WidgetStorageBridge` (`PlatformWidgetStorageBridge` writing to `SharedPreferences` and `com.habittracker.app/widget` MethodChannel + `MockWidgetStorageBridge`), `WidgetDataExporter`, and Riverpod providers (`widgetStorageBridgeProvider`, `widgetDataExporterProvider`), wired into habit CRUD and progress logging use cases and app startup.
+
 ## v0.5.0-beta
 
 ### Features

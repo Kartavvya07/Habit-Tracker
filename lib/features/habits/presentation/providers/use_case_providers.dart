@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/notifications/notification_provider.dart';
+import '../../../../core/widgets/widget_provider.dart';
 import '../../../settings/presentation/providers/vacation_mode_provider.dart';
 import '../../domain/usecases/archive_habit_use_case.dart';
 import '../../domain/usecases/cancel_habit_reminders_use_case.dart';
@@ -30,37 +31,48 @@ final cancelHabitRemindersUseCaseProvider =
 final createHabitUseCaseProvider = Provider<CreateHabitUseCase>((ref) {
   final repository = ref.watch(habitRepositoryProvider);
   final scheduleReminders = ref.watch(scheduleHabitRemindersUseCaseProvider);
-  return CreateHabitUseCase(repository, scheduleReminders);
+  final widgetExporter = ref.watch(widgetDataExporterProvider);
+  return CreateHabitUseCase(repository, scheduleReminders, widgetExporter);
 });
 
 final updateHabitUseCaseProvider = Provider<UpdateHabitUseCase>((ref) {
   final repository = ref.watch(habitRepositoryProvider);
   final scheduleReminders = ref.watch(scheduleHabitRemindersUseCaseProvider);
   final cancelReminders = ref.watch(cancelHabitRemindersUseCaseProvider);
-  return UpdateHabitUseCase(repository, scheduleReminders, cancelReminders);
+  final widgetExporter = ref.watch(widgetDataExporterProvider);
+  return UpdateHabitUseCase(
+    repository,
+    scheduleReminders,
+    cancelReminders,
+    widgetExporter,
+  );
 });
 
 final archiveHabitUseCaseProvider = Provider<ArchiveHabitUseCase>((ref) {
   final repository = ref.watch(habitRepositoryProvider);
   final cancelReminders = ref.watch(cancelHabitRemindersUseCaseProvider);
-  return ArchiveHabitUseCase(repository, cancelReminders);
+  final widgetExporter = ref.watch(widgetDataExporterProvider);
+  return ArchiveHabitUseCase(repository, cancelReminders, widgetExporter);
 });
 
 final restoreHabitUseCaseProvider = Provider<RestoreHabitUseCase>((ref) {
   final repository = ref.watch(habitRepositoryProvider);
   final scheduleReminders = ref.watch(scheduleHabitRemindersUseCaseProvider);
-  return RestoreHabitUseCase(repository, scheduleReminders);
+  final widgetExporter = ref.watch(widgetDataExporterProvider);
+  return RestoreHabitUseCase(repository, scheduleReminders, widgetExporter);
 });
 
 final deleteHabitUseCaseProvider = Provider<DeleteHabitUseCase>((ref) {
   final repository = ref.watch(habitRepositoryProvider);
   final cancelReminders = ref.watch(cancelHabitRemindersUseCaseProvider);
-  return DeleteHabitUseCase(repository, cancelReminders);
+  final widgetExporter = ref.watch(widgetDataExporterProvider);
+  return DeleteHabitUseCase(repository, cancelReminders, widgetExporter);
 });
 
 final logHabitProgressUseCaseProvider = Provider<LogHabitProgressUseCase>((ref) {
   final repository = ref.watch(habitRepositoryProvider);
-  return LogHabitProgressUseCase(repository);
+  final widgetExporter = ref.watch(widgetDataExporterProvider);
+  return LogHabitProgressUseCase(repository, widgetExporter);
 });
 
 final calculateStreakUseCaseProvider = Provider<CalculateStreakUseCase>((ref) {
