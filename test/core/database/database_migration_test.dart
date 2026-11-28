@@ -4,13 +4,13 @@ import 'package:habit_tracker/core/database/app_database.dart';
 
 void main() {
   group('Database Schema & Migration Tests', () {
-    test('schema version is 3', () {
+    test('schema version is 4', () {
       final db = AppDatabase(NativeDatabase.memory());
-      expect(db.schemaVersion, equals(3));
+      expect(db.schemaVersion, equals(4));
       db.close();
     });
 
-    test('Migration to schema version 3 creates habit_logs table and reminder columns', () async {
+    test('Migration to schema version 4 creates gamification tables', () async {
       // Step 1: Initialize database schema
       final executor = NativeDatabase.memory();
       final rawDb = AppDatabase(executor);
@@ -27,6 +27,8 @@ void main() {
 
       expect(tableNames, contains('habits'));
       expect(tableNames, contains('habit_logs'));
+      expect(tableNames, contains('user_progress'));
+      expect(tableNames, contains('quests'));
 
       // Verify reminder columns exist in habits table
       final pragmaColumns = await rawDb.customSelect(
@@ -40,6 +42,65 @@ void main() {
       expect(columnNames, contains('is_reminder_enabled'));
 
       await rawDb.close();
+    });
+
+    test('Upgrades v3 database to v4 creating user_progress and quests while preserving habits', () async {
+      final db = AppDatabase(
+        NativeDatabase.memory(
+          setup: (rawDb) {
+            rawDb.execute('''
+              CREATE TABLE habits (
+                id TEXT NOT NULL PRIMARY KEY,
+                title TEXT NOT NULL,
+                description TEXT NOT NULL DEFAULT '',
+                icon TEXT NOT NULL DEFAULT 'check',
+                color TEXT NOT NULL,
+                frequency TEXT NOT NULL,
+                habit_type TEXT NOT NULL,
+                target_count INTEGER NOT NULL DEFAULT 1,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                is_archived INTEGER NOT NULL DEFAULT 0 CHECK (is_archived IN (0, 1)),
+                reminder_time TEXT,
+                is_reminder_enabled INTEGER NOT NULL DEFAULT 0 CHECK (is_reminder_enabled IN (0, 1))
+              );
+            ''');
+            rawDb.execute('''
+              CREATE TABLE habit_logs (
+                id TEXT NOT NULL PRIMARY KEY,
+                habit_id TEXT NOT NULL REFERENCES habits(id) ON DELETE CASCADE,
+                target_date TEXT NOT NULL,
+                status TEXT NOT NULL,
+                current_value INTEGER NOT NULL DEFAULT 0,
+                is_frozen INTEGER NOT NULL DEFAULT 0 CHECK (is_frozen IN (0, 1))
+              );
+            ''');
+            rawDb.execute('''
+              INSERT INTO habits (
+                id, title, color, frequency, habit_type, created_at, updated_at
+              ) VALUES (
+                'v3-habit-1', 'Existing v3 Habit', 'blue', 'daily', 'boolean',
+                '2026-08-01T08:00:00.000', '2026-08-01T08:00:00.000'
+              );
+            ''');
+            rawDb.execute('PRAGMA user_version = 3;');
+          },
+        ),
+      );
+
+      final tables = await db.customSelect(
+        "SELECT name FROM sqlite_master WHERE type='table';",
+      ).get();
+      final tableNames = tables.map((row) => row.read<String>('name')).toList();
+
+      expect(tableNames, contains('user_progress'));
+      expect(tableNames, contains('quests'));
+
+      final preservedHabit = await db.habitsDao.getHabitById('v3-habit-1');
+      expect(preservedHabit, isNotNull);
+      expect(preservedHabit!.title, equals('Existing v3 Habit'));
+
+      await db.close();
     });
 
     test('Foreign key constraint enforces CASCADE deletion of habit_logs when habit is deleted', () async {
