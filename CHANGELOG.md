@@ -2,6 +2,11 @@
 
 All notable changes to the Habit Tracker project will be documented in this file.
 
+## Unreleased
+
+### Features
+- **Conflict Resolution Engine (`P11-04`)**: Added `ConflictResolver`, `SyncVersion`, `VersionedField`, and `MergeResolution` implementing deterministic Last-Write-Wins (LWW) and field-level CRDT merge rules for generic field maps, `Habit`, and `HabitLog` entities.
+
 ## v0.5.0-beta
 
 ### Features
