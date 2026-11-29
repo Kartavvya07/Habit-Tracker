@@ -2,6 +2,11 @@
 
 All notable changes to the Habit Tracker project will be documented in this file.
 
+## Unreleased
+
+### Features
+- **Interactive Habit Heatmap Grid (`P10-03`)**: Added `HabitHeatmapWidget` and `HeatmapDayEntry` with theme-matched 5-level intensity coloring, interactive cell tooltips, and tap-to-inspect Material 3 modal bottom sheet.
+
 ## v0.5.0-beta
 
 ### Features
