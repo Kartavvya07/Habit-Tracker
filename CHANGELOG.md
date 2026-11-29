@@ -2,6 +2,11 @@
 
 All notable changes to the Habit Tracker project will be documented in this file.
 
+## Unreleased
+
+### Features
+- **NLP Habit Parser (`P12-03`)**: Added Freezed `ParsedHabitDraft` entity, on-device `NlpHabitParser`, and `nlpHabitParserProvider` extracting structured title, frequency, habit type, target count/duration, and reminder time from natural language input.
+
 ## v0.5.0-beta
 
 ### Features
