@@ -2,6 +2,11 @@
 
 All notable changes to the Habit Tracker project will be documented in this file.
 
+## Unreleased
+
+### Features
+- **NLP Habit Parser (P12-03)**: Added `ParsedHabitDraft`, `NlpHabitParser`, and `nlpHabitParserProvider` to parse natural language strings into structured habit title, frequency, habit type, target count/duration, and reminder time.
+
 ## v0.5.0-beta
 
 ### Features
