@@ -2,6 +2,11 @@
 
 All notable changes to the Habit Tracker project will be documented in this file.
 
+## Unreleased
+
+### Features
+- **Interactive Contribution Heatmap Widget (P10-03)**: Added `HabitHeatmapWidget` in `lib/features/analytics/presentation/widgets/habit_heatmap_widget.dart` with 5-tier theme-primary color shading, month/weekday labels, tooltips, and tap-to-inspect bottom sheet modal.
+
 ## v0.5.0-beta
 
 ### Features
