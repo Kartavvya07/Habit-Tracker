@@ -2,6 +2,11 @@
 
 All notable changes to the Habit Tracker project will be documented in this file.
 
+## Unreleased
+
+### Features
+- **Trend & Correlation Chart Widget (P10-04)**: Added `TrendChartWidget` and `TrendDataPoint` in `lib/features/analytics/presentation/widgets/trend_chart_widget.dart` using `CustomPainter` for smooth target-vs-actual line and bar visualizations with touch inspection tooltips.
+
 ## v0.5.0-beta
 
 ### Features
