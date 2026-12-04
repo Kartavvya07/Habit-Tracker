@@ -2,6 +2,11 @@
 
 All notable changes to the Habit Tracker project will be documented in this file.
 
+## Unreleased
+
+### Features
+- **Optimal Reminder Timing Engine (P12-02)**: Added `OptimalTimingRecommendation`, `OptimalTimingEngine` (circular time-of-day completion analysis with recency weighting), and `optimalTimingEngineProvider` / `optimalTimingRecommendationProvider`.
+
 ## v0.5.0-beta
 
 ### Features
